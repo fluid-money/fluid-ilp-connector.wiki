@@ -138,7 +138,7 @@ Probably, but not necessarily.  It's possible that end-users will decide to pref
 
   However, it will likely be important to allow end-users to be able to specify multiple accounts for a single ILP payment address (e.g., Bob might want to use a single email address to allow ILP payments in multiple ledgers).  
 
-  As an example, Bob might tell a friend to send him USD $10 to his bank account in the U.S., and then separately instruct another friend to send him EUR $5 to his bank in Switzerland.  It would be nice if Bob didn't have to remember a different ILP address for every account he desired to use via ILP.  One way to make life easier for Bob is for him to augment his email address (which from an ILP vantage point is actually an `acct` URI) to specify additional information asset information.  For example, Bob might use `usd+bob@example.com` and `eur+bob@example.com`, each of which would be able to route to an actual Ledger using, in this case, Webfinger.
+  As an example, Bob might tell a friend to send him USD $10 to his bank account in the U.S., and then separately instruct another friend to send him EUR $5 to his bank in Switzerland.  It would be nice if Bob didn't have to remember a different ILP address for every account he desired to use via ILP.  One way to make life easier for Bob is for him to augment his email address (which from an ILP vantage point is actually an `acct` URI) to specify additional asset information.  For example, Bob might use `usd+bob@example.com` and `eur+bob@example.com`, each of which would be able to route to an actual Ledger using, in this case, Webfinger.
 
 1. **How will versioning work for ILP Address identifiers?**  
   This is unknown.
