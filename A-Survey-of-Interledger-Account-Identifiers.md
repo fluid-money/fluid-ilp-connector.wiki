@@ -16,7 +16,7 @@ Given the above notation, an ILP Address consists of three parts: a `scheme`, a 
 * **Ledger Account Id**: `alice`
 
 ### Motivation
-The primary motivation for this identifier is to aid in the routing of ILP payments.  For example, see the discussion in [rfc issue 81](https://github.com/interledger/rfcs/issues/81), specifically:
+The primary motivation for this identifier is to aid in the routing of ILP payments.  For example, see the discussion in [RFC Issue 81](https://github.com/interledger/rfcs/issues/81), specifically:
 
 > _The only point of having ILP addresses to begin with - as opposed to UUIDs for example - is to eliminate routing table redundancies by combining entries with the same prefixes."_  
 
@@ -47,7 +47,7 @@ An `acct` URI has, roughly speaking, three parts: a `scheme`, a `User Account`, 
 ### Motivation
 The primary motivation of RFC-7565 and its `acct` URI is to allow end-users to utilize an email address in their day-to-day interactions with various systems.  For the purposes of ILP, using an identifier that looks like an email address allows end-users to send payments to a familiar identifier type.
 
-For example, the [Simple Payment Setup Protocol](https://github.com/interledger/rfcs/blob/master/0009-simple-payment-setup-protocol/0009-simple-payment-setup-protocol.md) (SPSP) defines a discovery mechanism that uses [Webfinger](https://webfinger.net/) and [RFC7565](https://tools.ietf.org/html/rfc7565) Acct URIs to identify ILP Accounts.  In this fashion, a user might send a payment to `bob@example.com`.  The sender's Ledger would translate this into destination email address into `acct:bob@example.com`, and then utilize WebFinger to determine how to route the actual ILP Payment towards an ILP Address.
+For example, the [Simple Payment Setup Protocol](https://github.com/interledger/rfcs/blob/master/0009-simple-payment-setup-protocol/0009-simple-payment-setup-protocol.md) (SPSP) defines a discovery mechanism that uses [WebFinger](https://webfinger.net/) and [RFC7565](https://tools.ietf.org/html/rfc7565) Acct URIs to identify ILP Accounts.  In this fashion, a user might send a payment to `bob@example.com`.  The sender's Ledger would translate this into destination email address into `acct:bob@example.com`, and then utilize WebFinger to determine how to route the actual ILP Payment towards an ILP Address.
 
 ### Examples
 * `acct:alice@bank1.fed.us`
@@ -115,7 +115,7 @@ Assuming the Interledger community has defined proper mechanisms for mapping ILP
 1. **Which identifier should be used in ILP systems (e.g., a Wallet, Ledger, or Connector)?**  
 ILP components like Wallets, Ledgers, and Connectors should use the `ILP Address` internally _and_ externally, and rely upon consuming clients to perform any mapping to other identifier types like URL or URI (including 'acct' URIs) on an as-needed basis.  
 
-  [Is this accurate?  Perhpas ILP implementations should also be free to utilize whichever identifier type they prefer, especially if mapping is trivial?]
+  [Is this accurate?  Perhaps ILP implementations should also be free to utilize whichever identifier type they prefer, especially if mapping is trivial?]
 
 1. **What benefits does the `Interledger Address` format provide over regular `acct` identifiers defined in [RFC-7565](https://tools.ietf.org/html/rfc7565)?**  
 
@@ -123,9 +123,9 @@ ILP components like Wallets, Ledgers, and Connectors should use the `ILP Address
 
    With all of that said, however, the primary reason (there may be others?) to use ILP Addresses over RFC-7565 identifiers is the `ilp:` scheme, which allows both humans and machines to easily glean the context of the identifier, whereas using a scheme of `acct:` could potentially make the context ambiguous without involving a WebFinger transaction.  
 
-  (Counter-point 1 to this argument is that the identifier should not provide context on its own, but should leave that to its actual contextual usage, e.g., a URI in an ILP Ledger.  However, if a context disamibugation is indeed a goal of an ILP identifier, then Counter-point 2 is that it might be possible to define a scheme extension of RFC-7565 to create an ILP Address like this: `ilp:david@usd.example-ledger`.  This identifier would essentially be a fully-compliant RFC-7565 identifier, except limited to ILP usage via the `ilp:` scheme indicator).  
+  (Counter-point 1 to this argument is that the identifier should not provide context on its own, but should leave that to its actual contextual usage, e.g., a URI in an ILP Ledger.  However, if context disambiguation is indeed a goal of an ILP identifier, then Counter-point 2 is that it might be possible to define a scheme extension of RFC-7565 to create an ILP Address like this: `ilp:david@usd.example-ledger`.  This identifier would essentially be a fully-compliant RFC-7565 identifier, except limited to ILP usage via the `ilp:` scheme indicator).  
 
-  That said, the above ideas misse the underlying purpose of the ILP Address, which is to allow ILP components to reduce the size of their routing tables.  Thus, it makes more sense for the canonical id of a ledger account to be something like an ILP Address, allowing the user-facing identifier (e.g., `bob@example.com`) to be mapped to it.  This is a key point: that ILP must allow a user's _common identifier_ to be mapped to a _canonical_ address so that the identifier shown to a user can serve a different purpose than the identifier used to route payments.  
+  That said, the above idea misses the underlying purpose of the ILP Address, which is to allow ILP components to reduce the size of their routing tables.  Thus, it makes more sense for the canonical id of a ledger account to be something like an ILP Address, allowing the user-facing identifier (e.g., `bob@example.com`) to be mapped to it.  This is a key point: that ILP must allow a user's _common identifier_ to be mapped to a _canonical_ address so that the identifier shown to a user can serve a different purpose than the identifier used to route payments.  
 
   **Outstanding questions**: Is the `ilp:` scheme actually important for the identifier case?  Also, to the last point above, could an `acct` URI be used to satisfy both routeability and human-centric usage?
 
@@ -134,7 +134,7 @@ Probably, but not necessarily.  It's possible that end-users will decide to pref
 
 1. **If end-users utilize email addresses to send and receive payments, how would somebody receive money in different accounts using the same identifier?**  
 
-  The community has several ideas for how a user might have multiple accounts on a single ledger, but it's unclear how these ideas would allow end-users to specify these accounts to the outside world without forcing end-users to specify and use their `ILP Address` for each account in their day-to-day usage of ILP.  
+  The community has several ideas for how a user might have multiple accounts on a single ledger, but it's unclear how these ideas would allow end-users to specify these accounts to the outside world without forcing end-users to specify and use their `ILP Address` for each account in their day-to-day usage of ILP (or force end-users to use multiple email addresses).  In other words, there is currently a one-to-one mapping between email address and ILP Address.  
 
   However, it will likely be important to allow end-users to be able to specify multiple accounts for a single ILP payment address (e.g., Bob might want to use a single email address to allow ILP payments in multiple ledgers).  
 
