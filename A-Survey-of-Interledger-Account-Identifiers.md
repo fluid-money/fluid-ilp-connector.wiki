@@ -1,5 +1,5 @@
 # Summary
-This document outlines various types of identifier used in the [Interledger Protocol](https://github.com/interledger/rfcs/blob/master/0003-interledger-protocol/0003-interledger-protocol.md) (hereafter referred to as `ILP`).  In addition to describing various types of identifier, this document also outlines how each relates to the other, intended use-cases, and possible methodologies for transforming one ILP Identifier to another.
+This document outlines various types of identifier used in the [Interledger Protocol](https://github.com/interledger/rfcs/blob/master/0003-interledger-protocol/0003-interledger-protocol.md) (also referred to in this document as `ILP`).  In addition to describing various types of identifier, this document also outlines how each relates to the other, intended use-cases, and possible methodologies for transforming one ILP Identifier to another.
 
 # Identifier Types
 This section provides a brief outline of various ILP identifiers in-use or discussed by the community.
