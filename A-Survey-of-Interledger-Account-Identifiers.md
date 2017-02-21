@@ -70,6 +70,8 @@ Per @justmoon:
 > - Ledgers with shared prefixes tend to be close together in the liquidity graph
 > - Prefixes of subledgers start with the prefix of their parent ledger
 
+Finally, for more details about why ILP Addresses are limited to the numbers, letters, and a few special ASCII characters, see [this discussion here](https://github.com/interledger/rfcs/pull/154/commits/9e2d1f14917cb2bd441fbf52e4a0a3d775b80d0a#r99957432).
+
 ### Non-Normative Examples
 * `ilp:us.fed.bank1.alice`
 * `ilp:us.fed.bank2.bob`
